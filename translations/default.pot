@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-15 07:56+0100\n"
+"POT-Creation-Date: 2026-11-30 11:52+0100\n"
 "PO-Revision-Date: 2023-08-08 19:22+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,135 +15,143 @@ msgstr ""
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: __init__.py:27 action.py:51
+#: __init__.py:27 action.py:52
 msgid "Visualize metadata statistics in your library"
 msgstr ""
 
-#: action.py:41
+#: action.py:42
 msgid "Pie"
 msgstr ""
 
-#: action.py:42
+#: action.py:43
 msgid "Pie (outline)"
 msgstr ""
 
-#: action.py:43
+#: action.py:44
 msgid "Bar"
 msgstr ""
 
-#: action.py:44
+#: action.py:45
 msgid "Bar (with gap)"
 msgstr ""
 
-#: action.py:84
+#: action.py:91
 #, python-brace-format
 msgid "Select folder to export the {} file…"
 msgstr ""
 
-#: action.py:113
+#: action.py:120
 msgid "Entire library"
 msgstr ""
 
-#: action.py:114
+#: action.py:121
 msgid "Virtual library"
 msgstr ""
 
-#: action.py:115
+#: action.py:122
 msgid "Current search"
 msgstr ""
 
-#: action.py:119
+#: action.py:126
 msgid "Alphabetical (ascending)"
 msgstr ""
 
-#: action.py:120
+#: action.py:127
 msgid "Alphabetical (descending)"
 msgstr ""
 
-#: action.py:121
+#: action.py:128
 msgid "Size (ascending)"
 msgstr ""
 
-#: action.py:122
+#: action.py:129
 msgid "Size (descending)"
 msgstr ""
 
-#: action.py:126
+#: action.py:133
 msgid "Year"
 msgstr ""
 
-#: action.py:127
+#: action.py:134
 msgid "Month"
 msgstr ""
 
-#: action.py:128
+#: action.py:135
 msgid "Day"
 msgstr ""
 
-#: action.py:129
+#: action.py:136
 msgid "Hour"
 msgstr ""
 
-#: action.py:130
+#: action.py:137
 msgid "Minute"
 msgstr ""
 
-#: action.py:157
+#: action.py:190
 msgid "The type of the field {!r} is not supported."
 msgstr ""
 
-#: action.py:200
+#: action.py:228
 msgid "Yes"
 msgstr ""
 
-#: action.py:200
+#: action.py:228
 msgid "No"
 msgstr ""
 
-#: action.py:283
+#: action.py:334
 msgid "Visualize Metadata"
 msgstr ""
 
-#: action.py:320
+#: action.py:371
 msgid "Reload the data for the visualization"
 msgstr ""
 
-#: action.py:340
+#: action.py:391
 msgid "No limit"
 msgstr ""
 
-#: action.py:347
+#: action.py:398
 msgid "Group by:"
 msgstr ""
 
-#: action.py:355
+#: action.py:406
 msgid "Include books without value"
 msgstr ""
 
-#: action.py:358
+#: action.py:409
+msgid "Count values that not part of the top limit"
+msgstr ""
+
+#: action.py:412
 msgid "Export all data"
 msgstr ""
 
-#: action.py:361
+#: action.py:415
 msgid "Export the all data of the current scope, instead of only the range limited by the Top setting"
 msgstr ""
 
-#: action.py:367
+#: action.py:421
 msgid "Limit to top:"
 msgstr ""
 
-#: action.py:417
+#: action.py:471
 #, python-brace-format
 msgid "Current data: {}, {}"
 msgstr ""
 
-#: charts.py:58
-msgid "no value"
+#: charts.py:56
+#, python-brace-format
+msgid "{:d}:"
 msgstr ""
 
 #: charts.py:59
-#, python-brace-format
-msgid "{:d}:"
+msgid "no value"
+msgstr ""
+
+#: charts.py:60
+msgid "all others"
 msgstr ""
 
 #: common_utils/__init__.py:406

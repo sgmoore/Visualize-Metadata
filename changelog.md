@@ -1,5 +1,10 @@
 # Changelog - Visualize Metadata
 
+## [1.2.0] - 2026/11/30
+
+### Added
+- Add support of composite fields
+
 ## [1.1.0] - 2026/11/26
 
 ### Added
