@@ -22,7 +22,8 @@ from functools import partial
 from itertools import count
 from typing import Dict, Set, TypedDict, Union
 
-from calibre.db.fields import FormatsField, IdentifiersField, ManyToManyField, ManyToOneField, OneToOneField
+from calibre.db.fields import CompositeField, FormatsField, IdentifiersField, ManyToManyField, ManyToOneField, OneToOneField
+from calibre.db.write import multiple_text
 from calibre.ebooks.metadata import rating_to_stars
 from calibre.gui2 import choose_dir
 from calibre.gui2.actions import InterfaceAction
@@ -109,7 +110,7 @@ def get_analyze_fields() -> Set[str]:
     fields.difference_update(('id', 'path', 'uuid', 'comments'))
     fields.difference_update(('title', 'title_sort', 'sort', 'author_sort'))
     for field in fields:
-        if fm[field]['datatype'] in {'composite', 'comments', 'int', 'float'}:
+        if fm[field]['datatype'] in {'comments', 'int', 'float'}:
             continue
         rslt.add(field)
     return rslt
@@ -140,6 +141,14 @@ def get_visualize_data(field: str, analyze_scope: AnalyzeScope) -> Dict[Union[st
     db = current_db().new_api
     field_obj = db.fields[field]
     rslt = defaultdict(set)
+    
+    if analyze_scope == AnalyzeScope.virtual:
+        scope_ids = set(get_BookIds_virtual())
+    elif analyze_scope == AnalyzeScope.search:
+        scope_ids = set(get_BookIds_search())
+    else:
+        scope_ids = set(get_BookIds_all())
+    
     if isinstance(field_obj, IdentifiersField):
         for k,v in field_obj.table.book_col_map.items():
             for i,x in v.items():
@@ -151,6 +160,24 @@ def get_visualize_data(field: str, analyze_scope: AnalyzeScope) -> Dict[Union[st
         for k,v in field_obj.table.col_book_map.items():
             rslt[k].update(v)
         rslt[None] = set(db.all_book_ids()).difference(field_obj.table.book_col_map)
+    elif isinstance(field_obj, CompositeField):
+        m = field_obj.table.metadata.get('is_multiple')
+        if m:
+            ans = partial(multiple_text, m['ui_to_list'], m['list_to_ui'])
+        else:
+            def ans(x):
+                return x if x else None
+        
+        for idx in scope_ids:
+            val = ans(db.fast_field_for(field_obj, idx))
+            print('val:', val)
+            if not val:
+                rslt[None].add(idx)
+            elif isinstance(val, (list, tuple)):
+                for v in val:
+                    rslt[v].add(idx)
+            else:
+                rslt[val].add(idx)
     elif isinstance(field_obj, (ManyToManyField, ManyToOneField)):
         for k,v in field_obj.table.id_map.items():
             rslt[v] = set(field_obj.table.col_book_map[k])
@@ -161,13 +188,6 @@ def get_visualize_data(field: str, analyze_scope: AnalyzeScope) -> Dict[Union[st
         rslt[None] = set(db.all_book_ids()).difference(field_obj.table.book_col_map)
     else:
         raise NotImplementedError(_('The type of the field {!r} is not supported.').format(field))
-    
-    if analyze_scope == AnalyzeScope.virtual:
-        scope_ids = set(get_BookIds_virtual())
-    elif analyze_scope == AnalyzeScope.search:
-        scope_ids = set(get_BookIds_search())
-    else:
-        scope_ids = set(get_BookIds_all())
     
     for v in rslt.values():
         v.intersection_update(scope_ids)
